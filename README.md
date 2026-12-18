@@ -13,3 +13,5 @@ Take the 15-second **2026 Official Santa's Nice or Naughty List Test** right in 
 - ⛄ [Snowman Smash](https://acfun233333-boop.github.io/snowman-smash/) — Free Christmas Ragdoll Stress-Relief Game
 - 🦐 [Krillion Practice](https://acfun233333-boop.github.io/krillion-practice/) — 25s Rare Trivia Trainer
 - 🚓 [London Most Wanted 3D Walkthrough](https://acfun233333-boop.github.io/london-most-wanted-guide/) — All 30 Missions & Tracker
+
+<a href="https://foundplay.io/games/2026-nice-or-naughty-test-15s-santa-quiz?utm_source=badge" target="_blank" rel="noopener"><img src="https://foundplay.io/badge/2026-nice-or-naughty-test-15s-santa-quiz.svg?style=verified" alt="Play 2026 Nice or Naughty Test on Foundplay" height="32"></a>
