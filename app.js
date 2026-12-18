@@ -1,6 +1,7 @@
 // 2026 Official Nice or Naughty List Test — Viral Friend Compare + Certificate PNG Export
 (function () {
-  const QUESTIONS = [
+  const IS_ZH = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
+  const QUESTIONS_EN = [
     {
       q: "1. In 2026, how often did you return your shopping cart to the corral in the rain?",
       opts: [
@@ -62,6 +63,70 @@
     }
   ];
 
+  const QUESTIONS_ZH = [
+    {
+      q: "1. 2026 年下雨天去超市，你有多常把购物车乖乖推回指定归还处？",
+      opts: [
+        { t: "😇 每次都推回——哪怕外面正在下暴雪", pts: 15, note: "超市购物车归还模范市民。" },
+        { t: "🙂 大多数时候会推，除非实在赶时间", pts: 10, note: "靠谱好公民气场拉满。" },
+        { t: "😅 整齐地架在马路牙子上假装很规范", pts: 4, note: "轻度路边停放惯犯。" },
+        { t: "😈 随缘混沌模式：风吹到哪算哪", pts: 0, note: "圣诞小精灵被迫躲避你的野生购物车。" }
+      ]
+    },
+    {
+      q: "2. 说实话：2026 年你有没有对朋友的消息“已读不回”超过 3 天？",
+      opts: [
+        { t: "😇 从来没有！几乎都是秒回", pts: 15, note: "顶级社交秒回王者。" },
+        { t: "🙂 偶尔一两次，因为我在脑子里已经回过了", pts: 9, note: "意念回复选手（情有可原）。" },
+        { t: "😬 每月常规操作——社交电量常年 4%", pts: 4, note: "疑似间歇性失踪人口。" },
+        { t: "😈 早就关了已读回执，主打一个毁尸灭迹", pts: 1, note: "极具侦查意识的潜行回复者。" }
+      ]
+    },
+    {
+      q: "3. 你有没有偷吃过家里留给客人的节日曲奇或零食？",
+      opts: [
+        { t: "😇 一口没碰！甚至还额外多烤了一盘", pts: 14, note: "神圣饼干罐的忠实守护者。" },
+        { t: "🙂 只吃了一块……纯粹为了质检试毒", pts: 10, note: "自封首席零食质检官。" },
+        { t: "😬 炫了一大半，然后重新摆盘假装没少", pts: 3, note: "零食伪装艺术大师。" },
+        { t: "😈 整盒吃光还顺手甩锅给家里的宠物", pts: 0, note: "在圣诞前夜栽赃无辜小动物。" }
+      ]
+    },
+    {
+      q: "4. 今年你有没有不小心向朋友剧透热门电影或新剧？",
+      opts: [
+        { t: "😇 零剧透——我的嘴比保险箱还严", pts: 14, note: "值得信赖的防剧透保险库。" },
+        { t: "🙂 只稍微暗示了一句“你看到第 5 集就知道了……”", pts: 9, note: "边缘吊胃口选手。" },
+        { t: "😈 一激动直接把大结局反转脱口而出", pts: 2, note: "小精灵给你的圣诞袜贴上了剧透警告。" }
+      ]
+    },
+    {
+      q: "5. 平时面对咖啡师、外卖骑手和餐饮服务人员，你的态度是？",
+      opts: [
+        { t: "😇 永远礼貌道谢、五星好评拉满", pts: 15, note: "北极认证 VIP 级暖心善意。" },
+        { t: "🙂 每次都很友善客气、互相尊重", pts: 12, note: "礼貌教养满分确认。" },
+        { t: "😬 平时还行，没喝咖啡前偶尔有点起床气", pts: 5, note: "急需一杯热可可续命。" }
+      ]
+    },
+    {
+      q: "6. 2026 年你有没有把别人送的马克杯、香薰或礼盒“借花献佛”转送过？",
+      opts: [
+        { t: "😇 从未转送——每份礼物都是亲手挑选", pts: 13, note: "用心挑礼的宝藏送礼官。" },
+        { t: "🙂 转送给了真正喜欢它的人（绿色环保！）", pts: 9, note: "认证可持续发展送礼达人。" },
+        { t: "😈 转送了，但忘了撕掉原来的贺卡标签……", pts: 1, note: "带着原标签被当场抓包。" }
+      ]
+    },
+    {
+      q: "7. 最后一题：测完之后，你会不会把链接发给朋友看看谁更淘气？",
+      opts: [
+        { t: "😇 会呀！一起分享节日快乐氛围", pts: 14, note: "节日欢乐传播大使。" },
+        { t: "😈 当然会，但只是为了证明我比他们更乖", pts: 8, note: "胜负欲拉满的节日卷王。" },
+        { t: "🤫 悄悄保存，把分数设为最高机密", pts: 5, note: "神秘低调的冬日隐士。" }
+      ]
+    }
+  ];
+
+  const QUESTIONS = IS_ZH ? QUESTIONS_ZH : QUESTIONS_EN;
+
   const params = new URLSearchParams(window.location.search);
   const friendName = (params.get('friend') || '').replace(/[<>]/g, '').slice(0, 20);
   const friendNice = parseInt(params.get('nice') || '-1', 10);
@@ -84,7 +149,7 @@
   const elBtnCert = document.getElementById('btnDownloadCert');
   const elBtnAgain = document.getElementById('btnAgain');
 
-  let userName = 'You';
+  let userName = IS_ZH ? '你' : 'You';
   let idx = 0;
   let totalPts = 0;
   let pickedNotes = [];
@@ -92,7 +157,7 @@
   let finalTitle = '';
 
   if (friendName && friendNice >= 0 && friendNice <= 100) {
-    elFriendBanner.textContent = `🎅 ${friendName} scored ${friendNice}% NICE on the 2026 List! Take the 15-second test to see if you're nicer than ${friendName}!`;
+    elFriendBanner.textContent = IS_ZH ? `🎅 好友 ${friendName} 的 2026 乖孩子指数为 ${friendNice}%！花 15 秒测测你是不是比 ${friendName} 更乖！` : `🎅 ${friendName} scored ${friendNice}% NICE on the 2026 List! Take the 15-second test to see if you're nicer than ${friendName}!`;
     elFriendBanner.classList.add('show');
   }
 
@@ -104,7 +169,7 @@
   function renderQuestion() {
     const item = QUESTIONS[idx];
     elProgFill.style.width = `${Math.round((idx / QUESTIONS.length) * 100)}%`;
-    elQStep.textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+    elQStep.textContent = IS_ZH ? `第 ${idx + 1} 题 / 共 ${QUESTIONS.length} 题` : `Question ${idx + 1} of ${QUESTIONS.length}`;
     elQText.textContent = item.q;
     elOptList.innerHTML = '';
     item.opts.forEach(opt => {
@@ -124,6 +189,13 @@
   }
 
   function getVerdict(pct) {
+    if (IS_ZH) {
+      if (pct >= 88) return { title: '😇 北极认证顶级大圣人', color: '#34d399' };
+      if (pct >= 70) return { title: '🎄 官方乖孩子榜 VIP', color: '#38bdf8' };
+      if (pct >= 48) return { title: '😏 混乱善良小精灵（及格边缘！）', color: '#fbbf24' };
+      if (pct >= 25) return { title: '😈 淘气鬼榜潜力新星', color: '#fb7185' };
+      return { title: '🪨 专业煤炭收藏家', color: '#ef4444' };
+    }
     if (pct >= 88) return { title: '😇 Certified North Pole Saint', color: '#34d399' };
     if (pct >= 70) return { title: '🎄 Official Nice List VIP', color: '#38bdf8' };
     if (pct >= 48) return { title: '😏 Chaotic Good Elf (Borderline!)', color: '#fbbf24' };
@@ -135,7 +207,7 @@
     finalPct = Math.max(5, Math.min(100, Math.round((totalPts / 100) * 100)));
     const v = getVerdict(finalPct);
     finalTitle = v.title;
-    elScoreRing.textContent = `${finalPct}% NICE`;
+    elScoreRing.textContent = IS_ZH ? `${finalPct}% 乖孩子` : `${finalPct}% NICE`;
     elScoreRing.style.color = v.color;
     elVerdict.textContent = `${userName}: ${v.title}`;
 
@@ -143,9 +215,9 @@
 
     if (friendName && friendNice >= 0 && friendNice <= 100) {
       const diff = finalPct - friendNice;
-      if (diff > 0) elCompareBox.textContent = `🏆 You are ${diff}% NICER than ${friendName}! Send your link back to rub it in!`;
-      else if (diff < 0) elCompareBox.textContent = `😈 ${friendName} beat you by ${Math.abs(diff)}% on the Nice List!`;
-      else elCompareBox.textContent = `🤝 Exact tie! Both you and ${friendName} scored ${finalPct}% NICE!`;
+      if (diff > 0) elCompareBox.textContent = IS_ZH ? `🏆 你比 ${friendName} 更乖 ${diff}%！快把你的链接发回去炫耀吧！` : `🏆 You are ${diff}% NICER than ${friendName}! Send your link back to rub it in!`;
+      else if (diff < 0) elCompareBox.textContent = IS_ZH ? `😈 ${friendName} 在乖孩子榜上领先你 ${Math.abs(diff)}%！` : `😈 ${friendName} beat you by ${Math.abs(diff)}% on the Nice List!`;
+      else elCompareBox.textContent = IS_ZH ? `🤝 完美平局！你和 ${friendName} 都是 ${finalPct}% 乖孩子！` : `🤝 Exact tie! Both you and ${friendName} scored ${finalPct}% NICE!`;
       elCompareBox.classList.add('show');
     } else {
       elCompareBox.classList.remove('show');
@@ -156,7 +228,7 @@
 
   function getShareUrl() {
     const base = window.location.origin + window.location.pathname;
-    const cleanName = userName === 'You' ? 'MyFriend' : userName;
+    const cleanName = (userName === 'You' || userName === '你') ? (IS_ZH ? '好友' : 'MyFriend') : userName;
     return `${base}?friend=${encodeURIComponent(cleanName)}&nice=${finalPct}`;
   }
 
@@ -173,15 +245,15 @@
     g.strokeStyle = 'rgba(225,29,72,0.7)'; g.lineWidth = 2; g.strokeRect(32, 32, 776, 396);
 
     g.fillStyle = '#fbbf24'; g.font = '900 22px sans-serif'; g.textAlign = 'center';
-    g.fillText('OFFICIAL NORTH POLE 2026 AUDIT CERTIFICATE', 420, 86);
+    g.fillText(IS_ZH ? '2026 北极圣诞老人官方审核证书' : 'OFFICIAL NORTH POLE 2026 AUDIT CERTIFICATE', 420, 86);
     g.fillStyle = '#ffffff'; g.font = '900 44px sans-serif';
     g.fillText(userName.toUpperCase(), 420, 154);
     g.fillStyle = finalPct >= 50 ? '#34d399' : '#fb7185'; g.font = '900 76px sans-serif';
-    g.fillText(`${finalPct}% NICE`, 420, 248);
+    g.fillText(IS_ZH ? `${finalPct}% 乖孩子` : `${finalPct}% NICE`, 420, 248);
     g.fillStyle = '#fde68a'; g.font = '800 28px sans-serif';
     g.fillText(finalTitle.replace(/^[^\s]+\s/, ''), 420, 304);
     g.fillStyle = '#cbd5e1'; g.font = '600 18px sans-serif';
-    g.fillText('Compare your 2026 Nice Score at:', 420, 366);
+    g.fillText(IS_ZH ? '测测你的 2026 乖孩子指数：' : 'Compare your 2026 Nice Score at:', 420, 366);
     g.fillStyle = '#38bdf8'; g.font = '700 16px sans-serif';
     g.fillText(window.location.origin + window.location.pathname, 420, 396);
 
@@ -193,18 +265,20 @@
 
   elBtnStart.addEventListener('click', () => {
     const raw = (elNameInput.value || '').trim().replace(/[<>]/g, '').slice(0, 20);
-    userName = raw || 'You';
+    userName = raw || (IS_ZH ? '你' : 'You');
     idx = 0; totalPts = 0; pickedNotes = [];
     showView(elQuizView);
     renderQuestion();
   });
 
   elBtnCopy.addEventListener('click', () => {
-    const shareMsg = `🎅 I just scored ${finalPct}% NICE (${finalTitle}) on the 2026 Nice or Naughty List! Think you're nicer than me? Compare here: ${getShareUrl()}`;
+    const shareMsg = IS_ZH
+      ? `🎅 我在 2026 圣诞老人乖孩子测试中获得 ${finalPct}% 乖孩子（${finalTitle}）！觉得你比我更乖？来测测对比一下：${getShareUrl()}`
+      : `🎅 I just scored ${finalPct}% NICE (${finalTitle}) on the 2026 Nice or Naughty List! Think you're nicer than me? Compare here: ${getShareUrl()}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareMsg).then(() => {
-        elBtnCopy.textContent = '✅ Challenge Link Copied!';
-        setTimeout(() => { elBtnCopy.textContent = '🔗 Challenge Friends (Copy Link)'; }, 2600);
+        elBtnCopy.textContent = IS_ZH ? '✅ 好友对比链接已复制！' : '✅ Challenge Link Copied!';
+        setTimeout(() => { elBtnCopy.textContent = IS_ZH ? '🔗 复制好友 PK 挑战链接' : '🔗 Challenge Friends (Copy Link)'; }, 2600);
       });
     }
   });
