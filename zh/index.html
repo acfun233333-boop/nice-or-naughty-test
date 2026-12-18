@@ -28,6 +28,17 @@
   <meta name="twitter:image" content="https://acfun233333-boop.github.io/nice-or-naughty-test/assets/og-image.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../style.css">
+<style data-matrix-css="1">
+@media (max-width: 760px) {
+  .ad-banner-728 { max-width: 100% !important; overflow-x: auto !important; justify-content: flex-start !important; -webkit-overflow-scrolling: touch; }
+  .ad-banner-728 iframe { flex-shrink: 0; }
+}
+.matrix-family-card { margin: 22px auto 16px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(148,163,184,0.28); background: rgba(15,23,42,0.06); }
+.matrix-family-card h2 { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.35; }
+.matrix-family-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.matrix-family-links a { display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.08); color: inherit; transition: transform .15s ease, border-color .15s ease; }
+.matrix-family-links a:hover { transform: translateY(-1px); border-color: rgba(56,189,248,0.75); }
+</style>
 </head>
 <body>
   <main class="wrap">
@@ -74,8 +85,8 @@
         <a href="https://acfun233333-boop.github.io/snowman-smash/zh/">☃️ Snowman Smash 砸雪人（物理布娃娃游戏）</a>
         <a href="https://acfun233333-boop.github.io/robux-tax-calculator/zh/">💰 Roblox Robux 税费与人民币换算器</a>
         <a href="https://acfun233333-boop.github.io/minecraft-anvil-order/zh/">⚒️ 我的世界铁砧附魔顺序计算器</a>
-        <a href="https://acfun233333-boop.github.io/grow-a-garden-calculator/zh/">🌱 Grow a Garden 变异倍率计算器</a>
-        <a href="https://acfun233333-boop.github.io/the-forge-calculator/zh/">🔥 The Forge 矿石锻造计算器</a>
+        <a href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/zh/">🌱 Grow a Garden 变异倍率计算器</a>
+        <a href="https://acfun233333-boop.github.io/roblox-the-forge-calc/zh/">🔥 The Forge 矿石锻造计算器</a>
       </div>
     </section>
 
@@ -92,8 +103,63 @@
       </script>
       <script data-cfasync="false" src="https://bauval.org/22/58e7ec0127e7b1b1457c7a83a70e2176"></script>
     </div>
-<footer class="footer">&copy; 2026 Nice or Naughty Test (中文) · <a href="../index.html">English</a> · <a href="../es/index.html">ES</a> · <a href="../pt/index.html">PT</a> · <a href="../ja/index.html">日本語</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></footer>
+      <section class="matrix-family-card" data-matrix-family="1" aria-label="Related Tools">
+      <h2>🎄 更多圣诞与 2027 跨年好玩工具</h2>
+      <div class="matrix-family-links">
+        <a href="https://acfun233333-boop.github.io/christmas-countdown-santa/zh/" data-matrix-link="1">🎄 2026 圣诞倒计时 & 秘密圣诞老人</a>
+        <a href="https://acfun233333-boop.github.io/2027-new-year-bingo/zh/" data-matrix-link="1">✨ 2027 新年目标宾果卡生成器</a>
+        <a href="https://acfun233333-boop.github.io/snowman-smash/zh/" data-matrix-link="1">☃️ 雪人大作战（3款圣诞小游戏）</a>
+      </div>
+    </section>
+    <footer class="footer">&copy; 2026 Nice or Naughty Test (中文) · <a href="../index.html">English</a> · <a href="../es/index.html">ES</a> · <a href="../pt/index.html">PT</a> · <a href="../ja/index.html">日本語</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></footer>
   </main>
   <script src="../app.js"></script>
+<script data-matrix-ga="1">
+(function(){
+  if (window.__matrixGaBound) return;
+  window.__matrixGaBound = true;
+  var siteSlug = (location.pathname.split('/').filter(Boolean)[0]) || 'root';
+  var lastToolTs = 0;
+  function sendEvt(name, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, Object.assign({ site_slug: siteSlug }, params || {}));
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      if (a.hasAttribute('data-matrix-link') || (href.indexOf('acfun233333-boop.github.io/') !== -1 && href.indexOf('/' + siteSlug + '/') === -1)) {
+        var m = href.match(/github\.io\/([^\/?#]+)/);
+        sendEvt('matrix_cross_click', { target_site: m ? m[1] : href, link_text: (a.textContent || '').trim().slice(0, 60) });
+      }
+      return;
+    }
+    var btn = e.target && e.target.closest ? e.target.closest('button, [role="button"]') : null;
+    if (!btn) return;
+    var label = ((btn.id || '') + ' ' + (btn.textContent || '')).toLowerCase();
+    if (/download|share|copy|png|export|certificate|challenge|导出|下载|分享|复制|证书/.test(label)) {
+      sendEvt('share_or_download', { action_label: (btn.id || btn.textContent || '').trim().slice(0, 60) });
+    } else {
+      var now = Date.now();
+      if (now - lastToolTs > 4000) {
+        lastToolTs = now;
+        sendEvt('tool_use', { action_label: (btn.id || btn.textContent || '').trim().slice(0, 60) });
+      }
+    }
+  }, { passive: true });
+  document.addEventListener('change', function(e) {
+    var el = e.target;
+    if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+    var now = Date.now();
+    if (now - lastToolTs > 4000) {
+      lastToolTs = now;
+      sendEvt('tool_use', { action_label: (el.id || el.name || el.tagName).slice(0, 60) });
+    }
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
