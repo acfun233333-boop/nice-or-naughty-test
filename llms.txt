@@ -4,3 +4,4 @@
 ## Canonical URL
 - Quiz: https://acfun233333-boop.github.io/nice-or-naughty-test/
 - Source Repository: https://github.com/acfun233333-boop/nice-or-naughty-test
+- Japanese Version (日本語): https://acfun233333-boop.github.io/nice-or-naughty-test/ja/
