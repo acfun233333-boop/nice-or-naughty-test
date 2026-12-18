@@ -1,0 +1,6 @@
+# 2026 Official Santa's Nice or Naughty List Test
+> Free 15-second holiday personality quiz that calculates your 2026 Nice vs. Naughty percentage, generates a downloadable PNG North Pole Certificate, and creates a shareable friend comparison link.
+
+## Canonical URL
+- Quiz: https://acfun233333-boop.github.io/nice-or-naughty-test/
+- Source Repository: https://github.com/acfun233333-boop/nice-or-naughty-test
